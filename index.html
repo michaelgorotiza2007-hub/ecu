@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¡Feliz Cumpleaños! 🎂</title>
+    <!-- Enlace al archivo CSS externo (estilos.css) --><link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+    <!-- Contenedores de Animación de Fondo (Globos) --><div class="confetti-container"></div>
+    
+    <!-- Globos para la cascada festiva al iniciar. --><div class="balloon-container">
+        <div class="balloon b1"></div>
+        <div class="balloon b2"></div>
+        <div class="balloon b3"></div>
+        <div class="balloon b4"></div>
+        <div class="balloon b5"></div>
+        <div class="balloon b6"></div>
+        <div class="balloon b7"></div>
+        <div class="balloon b8"></div>
+        <div class="balloon b9"></div>
+        <div class="balloon b10"></div>
+        <div class="balloon b11"></div>
+        <div class="balloon b12"></div>
+    </div>
+    <!-- FIN de Contenedores de Animación --><header class="cumple-header">
+        <h1>¡Feliz Cumpleaños! 🎉 Esther ❤️🥳</h1>
+    </header>
+
+    <!-- Audio para música de fondo (Asegúrate de que MOJABI GHOST.mp3 esté en la raíz) --><audio id="musicaFondo" src="MOJABI GHOST.mp3" autoplay loop></audio>
+
+    <!-- Galería de fotos --><div class="galeria">
+        <!-- Cada foto ahora pasa 'this' para obtener la referencia al elemento --><div class="foto-contenedor" onclick="handlePhotoClick(this, 1)">
+            <img src="Recursos/1.jpeg" alt="Recuerdo de cumpleaños 1" class="foto animacion-giro">
+        </div>
+        <div class="foto-contenedor" onclick="handlePhotoClick(this, 2)">
+            <img src="Recursos/2.jpeg" alt="Recuerdo de cumpleaños 2" class="foto animacion-zoom">
+        </div>
+        <div class="foto-contenedor" onclick="handlePhotoClick(this, 3)">
+            <img src="Recursos/3.jpeg" alt="Recuerdo de cumpleaños 3" class="foto animacion-deslizar">
+        </div>
+        <div class="foto-contenedor" onclick="handlePhotoClick(this, 4)">
+            <img src="Recursos/4.jpeg" alt="Recuerdo de cumpleaños 4" class="foto animacion-giro">
+        </div>
+        <div class="foto-contenedor" onclick="handlePhotoClick(this, 5)">
+            <img src="Recursos/5.jpeg" alt="Recuerdo de cumpleaños 5" class="foto animacion-zoom">
+        </div>
+        <div class="foto-contenedor" onclick="handlePhotoClick(this, 6)">
+            <img src="Recursos/6.jpeg" alt="Recuerdo de cumpleaños 6" class="foto animacion-deslizar">
+        </div>
+        <div class="foto-contenedor" onclick="handlePhotoClick(this, 7)">
+            <img src="Recursos/7.jpeg" alt="Recuerdo de cumpleaños 7" class="foto animacion-giro">
+        </div>
+        <div class="foto-contenedor" onclick="handlePhotoClick(this, 8)">
+            <img src="Recursos/8.jpeg" alt="Recuerdo de cumpleaños 8" class="foto animacion-zoom">
+        </div>
+        <div class="foto-contenedor" onclick="handlePhotoClick(this, 9)">
+            <img src="Recursos/9.jpeg" alt="Recuerdo de cumpleaños 9" class="foto animacion-deslizar">
+        </div>
+    </div>
+
+    <footer>
+        <p>Att tu amiwuito Pablito🫡 Te quiero mucho bb. ❤️</p>
+    </footer>
+
+    <!-- Overlay y JavaScript para iniciar la música y las animaciones --><div id="overlay" onclick="iniciarAudio()">
+        <p>Pulsa AQUÍ para abrir tu regalo.</p>
+        <button>Comenzar la Celebración</button>
+    </div>
+
+    <!-- Modal para el Mensaje de Felicitación --><div id="messageModal" class="modal">
+        <div class="modal-content message-content">
+            <span class="close-button" onclick="closeMessage()">&times;</span>
+            <!-- La imagen se mostrará aquí, sobre el contenido del modal --><img id="modalPhoto" src="" alt="Foto de recuerdo" class="modal-photo">
+            <h2>¡Feliz Cumpleaños! 🥳</h2>
+            <!-- Este párrafo será actualizado por JavaScript --><p id="modalText">Aquí va el mensaje personalizado.</p>
+            <p class="signature">Con todo mi cariño.</p>
+        </div>
+    </div>
+
+    <script>
+        // Array de mensajes personalizados para cada una de las 9 fotos
+        const MESSAGES = [
+            null, // Índice 0
+            "Recuerdo el día que llegaste a mi vida, y la verdad, ¡todo se sintió más genial! Eres una de las personas más importantes y te aprecio muchísimo. ¡Feliz cumple!",
+            "Saber que cuento con tu amistad incondicional me hace sentir muy seguro. Eres mi refugio de confianza. Por un año más de risas y apoyo mutuo, ¡te quiero un montón!",
+            "Tu risa es contagiosa y me ilumina el día. Me haces sentir súper bien con solo estar cerca. ¡Gracias por ser una amiga tan increíble, feliz día!",
+            "Cada recuerdo que creamos es un gran tesoro para mí. ¡Me encanta tenerte cerca! Que sigamos coleccionando momentos épicos por mucho tiempo.",
+            "Admiro mucho tu bondad y la persona brillante que eres. Honestamente, *si no fueras mi amiga, de seguro me enamoraría de ti*. ¡Que tengas un cumpleaños tan radiante como tú!",
+            "Tu manera de ver la vida es contagiosa; siempre traes esa energía que lo mejora todo. Desde que estás cerca, mi mundo tiene más color y menos drama. Eres esa persona que le hacía falta a mi vida. ¡Que te celebren muchísimo hoy, te lo mereces!",
+            "En este mundo lleno de gente, me alegra que seas tú misma, con toda esa autenticidad y chispa que te define. Gracias por dejarme ser parte de tu historia. ¡Por seguir celebrando a la mejor, feliz cumpleaños, Esther! 🎉",
+            "Mi mayor deseo es que hoy seas la persona más feliz del planeta. Tu energía y tu corazón son únicos. ¡Que se te devuelva todo lo bueno que das!",
+            "¡Por mil años más de amistad! Eres una constante maravillosa en mi vida y valoro muchísimo ser tu amigo. ¡Te quiero un montón, feliz cumpleaños!"
+        ];
+
+        let lastClickedPhotoElement = null; // Variable para guardar la referencia de la foto clicada
+
+        /**
+         * Maneja la reproducción de audio, oculta el overlay e inicia las animaciones.
+         */
+        function iniciarAudio() {
+            var audio = document.getElementById('musicaFondo');
+            var overlay = document.getElementById('overlay');
+            var body = document.body;
+
+            // Intenta reproducir el audio
+            audio.play().then(() => {
+                overlay.style.display = 'none';
+                body.classList.add('celebrating'); 
+                triggerAnimations();
+            }).catch(error => {
+                console.log("El audio no pudo iniciar automáticamente.");
+                // Aunque falle el autoplay, ocultamos el overlay para permitir la interacción.
+                overlay.style.display = 'none'; 
+                body.classList.add('celebrating');
+                triggerAnimations();
+            });
+        }
+
+        /**
+         * Lógica para la aparición secuencial de las fotos.
+         */
+        function triggerAnimations() {
+            const fotos = document.querySelectorAll('.galeria .foto-contenedor');
+            
+            // Aparecen uno por uno con un retraso de 150ms
+            fotos.forEach((foto, index) => {
+                setTimeout(() => {
+                    foto.classList.add('visible'); 
+                }, index * 150); 
+            });
+        }
+
+        /**
+         * Maneja el clic en una foto: la encoge y luego muestra el modal.
+         * @param {HTMLElement} photoElement - El elemento contenedor de la foto clicada.
+         * @param {number} photoId - El ID de la foto para obtener el mensaje.
+         */
+        function handlePhotoClick(photoElement, photoId) {
+            lastClickedPhotoElement = photoElement; // Guarda la referencia
+
+            // Aplica la clase para encoger la foto
+            photoElement.classList.add('shrink-photo');
+
+            // Después de la animación de encogimiento, muestra el modal
+            setTimeout(() => {
+                const imgSrc = photoElement.querySelector('img').src; // Obtiene la URL de la imagen
+                showMessage(photoId, imgSrc);
+            }, 300); // Coincide con la duración de la animación shrink-photo
+        }
+
+        /**
+         * Muestra el modal de felicitación con el mensaje y la foto correspondiente.
+         * @param {number} photoId - El índice de la foto clicada (1 a 9).
+         * @param {string} imgSrc - La URL de la imagen para mostrar en el modal.
+         */
+        function showMessage(photoId, imgSrc) {
+            const messageModal = document.getElementById('messageModal');
+            const modalText = document.getElementById('modalText');
+            const modalPhoto = document.getElementById('modalPhoto');
+            
+            const message = MESSAGES[photoId] || "¡Feliz Cumpleaños! Un gran recuerdo.";
+
+            modalText.textContent = message;
+            modalPhoto.src = imgSrc; // Establece la fuente de la imagen en el modal
+
+            messageModal.style.display = 'flex';
+        }
+
+        /**
+         * Oculta el modal de felicitación y revierte el tamaño de la foto clicada.
+         */
+        function closeMessage() {
+            document.getElementById('messageModal').style.display = 'none';
+            if (lastClickedPhotoElement) {
+                // Remueve la clase para que la foto vuelva a su tamaño original
+                lastClickedPhotoElement.classList.remove('shrink-photo');
+                lastClickedPhotoElement = null; // Limpia la referencia
+            }
+        }
+    </script>
+</body>
+</html>
